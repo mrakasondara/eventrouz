@@ -1,56 +1,82 @@
 "use client";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { usePathname } from "next/navigation";
+import { Animations } from "@/lib/animations";
+
+gsap.registerPlugin(useGSAP);
 
 export const Footer = () => {
   const pathname = usePathname();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    if (!sectionRef.current) return;
+
+    Animations.footerAnimation(sectionRef.current);
+  }, { scope: sectionRef });
 
   if (pathname === "/signin" || pathname === "/signup") {
     return null;
   }
 
+  const nav = [
+    {
+      id: 1,
+      path: "hero-container",
+      title: "Beranda",
+    },
+    {
+      id: 2,
+      path: "featured",
+      title: "Event Pilihan",
+    },
+    {
+      id: 3,
+      path: "steps",
+      title: "Tahapan",
+    },
+    {
+      id: 4,
+      path: "questions",
+      title: "Pertanyaan",
+    },
+  ];
+
   return (
-    <footer className="w-full flex bg-black text-white py-8 px-5 md:px-20 mt-auto">
-      <div className="flex flex-col gap-3 md:w-3/4">
-        <h1 className="text-lg font-bold">Eventrouz</h1>
-        <div className="flex gap-2">
-          <Link href="">
-            <Image
-              src="https://thesvg.org/icons/instagram/default.svg"
-              alt="Instagram"
-              width={24}
-              height={24}
-            />
-          </Link>
-          <Link href="">
-            <Image
-              src="https://thesvg.org/icons/facebook/default.svg"
-              alt="Facebook"
-              width={24}
-              height={24}
-            />
-          </Link>
+    <footer
+      ref={sectionRef}
+      className="w-full flex flex-col bg-black text-white py-8 px-5 md:px-20 mt-auto gap-8 font-jakarta"
+    >
+      <div className="flex flex-col md:flex-row md:justify-between gap-10">
+        <h1 className="text-xl font-bold font-sans">Eventrouz</h1>
+        <div className="flex justify-center md:justify-start">
+          <ul className="flex md:text-sm gap-2">
+            {nav.map((item) => {
+              const cleanHash = item.path.replace(/^\/?#/, "");
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={`/#${cleanHash}`}
+                    className="hover:underline transition ease-in-out"
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
-      <div className="flex mt-10 md:mt-0 md:w-1/4 lg:w-[20%] justify-between lg:justify-end lg:gap-10 lg:mx-auto">
-        <div className="flex flex-col">
-          <ul className="flex flex-col gap-2 text-[13px] md:text-md font-sans font-light cursor-pointer">
-            <li className="font-semibold">Linkes</li>
-            <li>Home</li>
-            <li>Service</li>
-            <li>Highlight</li>
-            <li>Contact Us</li>
-          </ul>
-        </div>
-        <div className="flex flex-col">
-          <ul className="flex flex-col gap-2 text-[13px] md:text-md font-sans font-light cursor-pointer">
-            <li className="font-semibold">Legal & Terms</li>
-            <li>Privacy</li>
-            <li>Terms</li>
-            <li>Security</li>
-          </ul>
-        </div>
+
+      <div className="flex justify-center md:justify-between">
+        <div className="hidden md:block"></div>
+        <p className="font-light md:text-sm tracking-wider">
+          Copyright 2026 <span className="ml-1">&copy;Eventrouz</span>
+        </p>
       </div>
     </footer>
   );
