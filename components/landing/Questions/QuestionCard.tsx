@@ -14,10 +14,13 @@ interface QuestionCardProps {
 
 export const QuestionCard = () => {
   return (
-    <Accordion defaultValue={["jenis-event"]} className="w-full md:w-3/4 mt-8">
+    <Accordion
+      defaultValue={["jenis-event"]}
+      className="w-full md:w-3/4 lg:w-1/2 mt-8"
+    >
       {questionsItem.map(({ title, body, value }: QuestionCardProps) => {
         return (
-          <AccordionItem value={value} key={value}>
+          <AccordionItem className="question-item" value={value} key={value}>
             <AccordionTrigger>{title}</AccordionTrigger>
             <AccordionContent>{body}</AccordionContent>
           </AccordionItem>

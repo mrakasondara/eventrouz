@@ -1,4 +1,8 @@
+"use client";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { Animations } from "@/lib/animations";
 
 const usersDummy = [
   {
@@ -34,38 +38,59 @@ const usersDummy = [
 ];
 
 export const LeftSection = () => {
+  const leftSection = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!leftSection.current) return;
+
+    const ctx = gsap.context(() => {
+      Animations.heroLeftSection(leftSection.current!);
+    }, leftSection);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="relative flex flex-col justify-center border-b-2 border-[#18181b] bg-beige px-6 pb-[8rem] md:pb-[10rem] lg:pb-[12rem] pt-[10rem] md:pt-[10rem] lg:pt-[12rem] lg:border-b-0 lg:border-r-2">
+    <div
+      ref={leftSection}
+      className="relative flex flex-col justify-center border-b-2 border-[#18181b] bg-beige px-6 pb-[8rem] md:pb-[10rem] lg:pb-[12rem] pt-[10rem] md:pt-[10rem] lg:pt-[12rem] lg:border-b-0 lg:border-r-2"
+    >
       <div className="mx-auto w-full max-w-xl">
-        <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-[#18181b] sm:text-5xl xl:text-[54px]">
-          Pesan tiket event favoritmu, diproses
-          <span className="mt-1 block w-36 md:w-auto md:inline-block bg-[#A855F7] px-3 py-1 text-white shadow-[3px_3px_0px_0px_#18181b]">
+        <h1 className="inline-block text-4xl font-extrabold leading-[1.15] tracking-tight text-[#18181b] sm:text-5xl xl:text-[54px]">
+          <span className="hero-title-line inline-block">
+            Pesan tiket event favoritmu, diproses
+          </span>
+          <span className="hero-highlight mt-1 block w-36 md:w-auto md:inline-block bg-[#A855F7] px-3 py-1 text-white shadow-[3px_3px_0px_0px_#18181b]">
             instan!
           </span>
         </h1>
       </div>
 
       <div className="mt-11 mx-auto">
-        <p className="text-sm font-bold text-[#18181b]/90 sm:text-base">
+        <p className="hero-social-text text-sm font-bold text-[#18181b]/90 sm:text-base">
           Dipercaya lebih dari 50.000+ pencinta konser &amp; seminar
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-4">
-          <div className="flex -space-x-3.5">
-            {usersDummy.map((user) => (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {usersDummy.map((user) => (
+            <div
+              className={`hero-avatar relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-[2.5px] border-white shadow-sm ${
+                user.id !== 1 && "-ml-4"
+              }`}
+              key={user.id}
+            >
               <Image
-                key={user.id}
                 src={user.image}
                 alt={user.alt}
-                className="h-12 w-12 rounded-full border-[2.5px] border-white object-cover shadow-sm"
+                className="object-cover"
                 width={48}
                 height={48}
                 loading="lazy"
               />
-            ))}
-          </div>
+            </div>
+          ))}
 
-          <div className="flex items-center gap-3.5 rounded-full border border-[#18181b]/15 bg-white py-2 pl-2.5 pr-5 shadow-sm">
+          <div className="ml-2 hero-testimonial flex items-center gap-3.5 rounded-full border border-[#18181b]/15 bg-white py-2 pl-2.5 pr-5 shadow-sm">
             <Image
               src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
               alt="Rina Putri"
