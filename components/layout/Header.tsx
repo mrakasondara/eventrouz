@@ -1,17 +1,19 @@
 "use client";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
 import { Menu, XIcon } from "lucide-react";
+import { toast } from "sonner";
+import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";
 import { getAccessToken } from "@/app/actions/auth";
 import { EventsAPI } from "@/lib/services/api/events-api";
-import { toast } from "sonner";
 import { useCartStore, useSidebarStore } from "@/lib/store";
 import { SearchDialog } from "./SearchDialog";
 import { CartDialog } from "./cart-dialog/CartDialog";
-import { useEffect } from "react";
 import { successStyle } from "@/lib/toaster-styles";
+import { Animations } from "@/lib/animations";
 
 export const Header = () => {
   const pathname = usePathname();
@@ -29,6 +31,8 @@ export const Header = () => {
 
   useEffect(() => {
     if (pathname === "/signin" || pathname === "/signup") return;
+
+    Animations.headerAnimation();
 
     initialCart();
 
@@ -51,7 +55,7 @@ export const Header = () => {
   if (pathname === "/signin" || pathname === "/signup") return;
 
   return (
-    <header className="flex w-full py-3 px-5 border-b-4 bg-white items-center fixed top-0 left-0 z-50">
+    <header className="header flex w-full py-3 px-5 border-b-4 bg-white items-center fixed top-0 left-0 z-50">
       <div className="flex w-full items-center lg:w-3/4 mx-auto">
         <div className="flex gap-1 items-center">
           <img
