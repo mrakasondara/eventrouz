@@ -15,7 +15,7 @@ export const EventItem = ({
   const date = getEventDate({ start_at, end_at, type: "short" });
 
   return (
-    <article className="flex max-h-[400px] md:max-h-[470px] hover:-translate-y-1 flex-col border-2 shadow-[3px_4px_0px_0px_#091413] hover:shadow-[5px_7px_0px_0px_#091413] p-3 relative">
+    <article className="card flex max-h-[400px] md:max-h-[470px] hover:-translate-y-1 flex-col border-2 shadow-[3px_4px_0px_0px_#091413] hover:shadow-[5px_7px_0px_0px_#091413] p-3 relative">
       <div className="w-full justify-end flex top-0 absolute right-0">
         <span className="text-sm text-white bg-[#091413] p-2 font-semibold border-black border-t-0 border-l-0 max-w-[150px] truncate text-center">
           {date}

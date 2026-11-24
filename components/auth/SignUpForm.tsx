@@ -1,7 +1,10 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { User, Mail, Lock } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -13,10 +16,13 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "../ui/spinner";
 import { errorStyle, successStyle } from "@/lib/toaster-styles";
 import { EventsAPI } from "@/lib/services/api/events-api";
-import { useSession } from "next-auth/react";
+import { Animations } from "@/lib/animations";
+
+gsap.registerPlugin(useGSAP);
 
 export const SignUpForm = () => {
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
   const { data: session, status } = useSession();
 
   const [name, setName] = useState("");
@@ -57,8 +63,24 @@ export const SignUpForm = () => {
     }
   };
 
+  useGSAP(
+    () => {
+      if (!formRef.current) return;
+
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReduced) return;
+
+      Animations.authPage(formRef.current);
+    },
+    { scope: formRef }
+  );
+
   return (
     <form
+      ref={formRef}
       onSubmit={onSignUp}
       className="flex flex-col w-full md:w-1/2 lg:w-1/4 p-5 bg-magenta -translate-y-[4px] shadow-[10px_15px_0px_0px_#323232] border-2"
     >

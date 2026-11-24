@@ -3,7 +3,6 @@ import { ShoppingCart, Ticket } from "lucide-react";
 import Link from "next/link";
 import { rupiahFormatter } from "@/lib/formatter";
 import { Order } from "@/types/order";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "../ui/button";
 import { badgeIcon } from "../admin/orders/table/TableOrders";
 
@@ -14,10 +13,13 @@ export const OrderCard = ({
   created_at,
   details,
 }: Order) => {
-  const getTotalTicket = details?.reduce((acc, cur) => acc + cur.quantity, 0);
+  const getTotalTicket = details?.reduce(
+    (acc, cur) => acc + (cur?.quantity ?? 0),
+    0
+  );
 
   return (
-    <article className="flex flex-col gap-2 border-5 font-jakarta shadow-[8px_8px_0px_0px_#323232]">
+    <article className="card flex flex-col gap-2 border-5 font-jakarta shadow-[8px_8px_0px_0px_#323232]">
       <div className="flex justify-between p-3 border-b-4 items-center bg-gray">
         <div className="flex flex-col gap-1">
           <p className="uppercase text-xs font-medium">order id</p>

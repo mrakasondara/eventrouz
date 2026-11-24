@@ -90,7 +90,7 @@ export const MyTicketCard = ({
 
   return (
     <article
-      className={`flex flex-col md:flex-row gap-5 font-jakarta border-2 -translate-y-0.75 hover:translate-1 hover:shadow-none shadow-[5px_5px_0px_0px_#323232] cursor-pointer transition-all ease-in-out ${
+      className={`card flex flex-col md:flex-row gap-5 font-jakarta border-2 -translate-y-0.75 hover:translate-1 hover:shadow-none shadow-[5px_5px_0px_0px_#323232] cursor-pointer transition-[box-shadow,opacity] duration-150 ease-in-out ${
         status_event == "selesai" && "bg-muted opacity-60 hover:opacity-70"
       }`}
     >

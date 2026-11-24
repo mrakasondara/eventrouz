@@ -369,7 +369,7 @@ export class Animations {
     return tl;
   }
 
-  static eventsSection(container: HTMLElement) {
+  static cardSection(container: HTMLElement | HTMLDivElement) {
     const scrollTrigger = {
       trigger: container,
       start: "top 80%",
@@ -378,13 +378,13 @@ export class Animations {
     const tl = gsapTimeline(scrollTrigger);
 
     tl.from(
-      container.querySelectorAll(".event-card"),
+      container.querySelectorAll(".card"),
       {
         y: 36,
         scale: 0.96,
         opacity: 0,
-        duration: 0.55,
-        stagger: 0.1,
+        duration: 0.75,
+        stagger: 0.2,
         ease: "back.out(1.4)",
         clearProps: "transform,opacity",
       },
@@ -436,5 +436,15 @@ export class Animations {
         },
         "-=0.2"
       );
+  }
+
+  static authPage(container: HTMLFormElement) {
+    gsap.from(container, {
+      y: 14,
+      opacity: 0,
+      duration: 0.65,
+      ease: "power2.out",
+      clearProps: "transform,opacity",
+    });
   }
 }

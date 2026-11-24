@@ -1,8 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { signIn, useSession } from "next-auth/react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { Mail, Lock } from "lucide-react";
+import { toast } from "sonner";
 import {
   InputGroup,
   InputGroupAddon,
@@ -11,14 +15,16 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "../ui/spinner";
-import { signIn, useSession } from "next-auth/react";
-import { toast } from "sonner";
 import { useRouter, useSearchParams } from "next/navigation";
 import { removeAccessToken } from "@/app/actions/auth";
-import { errorStyle, successStyle } from "@/lib/toaster-styles";
+import { errorStyle, infoStyle, successStyle } from "@/lib/toaster-styles";
+import { Animations } from "@/lib/animations";
+
+gsap.registerPlugin(useGSAP);
 
 export const SignInForm = () => {
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
   const { data: session, status } = useSession();
 
   const searchParams = useSearchParams();
@@ -66,8 +72,24 @@ export const SignInForm = () => {
     }
   };
 
+  useGSAP(
+    () => {
+      if (!formRef.current) return;
+
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReduced) return;
+
+      Animations.authPage(formRef.current);
+    },
+    { scope: formRef }
+  );
+
   return (
     <form
+      ref={formRef}
       onSubmit={onSignIn}
       className="flex flex-col w-full md:w-1/2 lg:w-1/4 p-5 bg-yellow-300 -translate-y-[4px] shadow-[10px_15px_0px_0px_#323232] border-2"
     >
@@ -83,6 +105,7 @@ export const SignInForm = () => {
             type="email"
             placeholder="Email"
             className={email ? "bg-white border-2 border-l-0 border-black" : ""}
+            required
           />
           <InputGroupAddon>
             <Mail strokeWidth={4} />
@@ -94,6 +117,7 @@ export const SignInForm = () => {
             onChange={(e) => setPassword(e.target.value)}
             type="password"
             placeholder="Password"
+            required
           />
           <InputGroupAddon>
             <Lock strokeWidth={4} />
@@ -129,7 +153,12 @@ export const SignInForm = () => {
         <p className="font-grotesk font-bold absolute -top-3 z-10 bg-yellow-300">
           Or login with
         </p>
-        <Button variant="brutalism" size="sm" className="py-3 px-2 mt-5">
+        <Button
+          variant="brutalism"
+          size="sm"
+          className="py-3 px-2 mt-5"
+          onClick={() => toast.info("Coming soon", { style: infoStyle })}
+        >
           <Image
             src="https://thesvg.org/icons/google/default.svg"
             alt="Google"
@@ -140,7 +169,7 @@ export const SignInForm = () => {
       </div>
       <div className="flex bg-white -m-5 mt-5 p-2 text-sm justify-center font-semibold border-t-2">
         <p>
-          Doesn't have an account?{" "}
+          Doesn&apos;t have an account?{" "}
           <Link href="/signup" className="text-red-600">
             Sign Up
           </Link>

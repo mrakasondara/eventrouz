@@ -30,11 +30,10 @@ export const FeaturedEvents = () => {
         if (response.success) {
           setEvents(response.data);
         } else {
-          toast.error(response.message, { style: errorStyle });
+          console.error(response?.message);
         }
       } catch (error) {
         if (!isMounted) return;
-        toast.error("something error", { style: errorStyle });
         console.error(error);
       } finally {
         if (isMounted) setLoading(false);
