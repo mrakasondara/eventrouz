@@ -3,6 +3,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const gsapTimeline = (scrollTrigger: any) => {
+  return gsap.timeline({
+    defaults: { ease: "power3.out" },
+    scrollTrigger,
+  });
+};
+
 export class Animations {
   static headerAnimation() {
     gsap.from(".header", {
@@ -22,7 +29,6 @@ export class Animations {
       scrollTrigger: {
         trigger: container,
         start: "top 85%",
-        once: true,
       },
     });
   }
@@ -32,15 +38,14 @@ export class Animations {
       if (st.trigger === container) st.kill();
     });
 
-    const tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      scrollTrigger: {
-        trigger: container,
-        start: "top 85%",
-        end: "bottom 15%",
-        toggleActions: "play none restart reset",
-      },
-    });
+    const scrollTrigger = {
+      trigger: container,
+      start: "top 85%",
+      end: "bottom 15%",
+      toggleActions: "play none restart reset",
+    };
+
+    const tl = gsapTimeline(scrollTrigger);
 
     tl.from(
       container.querySelectorAll(".hero-title-line"),
@@ -104,15 +109,15 @@ export class Animations {
       if (st.trigger === container) st.kill();
     });
 
-    const tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      scrollTrigger: {
-        trigger: container,
-        start: "top 85%",
-        end: "bottom 15%",
-        toggleActions: "play none restart reset",
-      },
-    });
+    const scrollTrigger = {
+      trigger: container,
+      start: "top 85%",
+      end: "bottom 15%",
+      toggleActions: "play none restart reset",
+    };
+
+    const tl = gsapTimeline(scrollTrigger);
+
     tl.from(
       container.querySelectorAll(".hero-step"),
       {
@@ -151,14 +156,14 @@ export class Animations {
       if (st.trigger === container) st.kill();
     });
 
-    const promoTimeline = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      scrollTrigger: {
-        trigger: container,
-        start: "top 80%",
-        toggleActions: "play none none reset",
-      },
-    });
+    const scrollTrigger = {
+      trigger: container,
+      start: "top 80%",
+      toggleActions: "play none none reset",
+    };
+
+    const promoTimeline = gsapTimeline(scrollTrigger);
+
     promoTimeline
       .from(
         container.querySelector(".promo-title"),
@@ -201,14 +206,12 @@ export class Animations {
   }
 
   static featuredEventsSection(container: HTMLElement) {
-    const tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      scrollTrigger: {
-        trigger: container,
-        start: "top 80%",
-        toggleActions: "play none none reset",
-      },
-    });
+    const scrollTrigger = {
+      trigger: container,
+      start: "top 80%",
+      toggleActions: "play none none reset",
+    };
+    const tl = gsapTimeline(scrollTrigger);
 
     tl.from(container.querySelector(".featured-title"), {
       y: -24,
@@ -326,14 +329,12 @@ export class Animations {
   static questionsSection(container: HTMLElement) {
     if (!container) return;
 
-    const tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      scrollTrigger: {
-        trigger: container,
-        start: "top 82%",
-        toggleActions: "play none none reset",
-      },
-    });
+    const scrollTrigger = {
+      trigger: container,
+      start: "top 82%",
+      toggleActions: "play none none reset",
+    };
+    const tl = gsapTimeline(scrollTrigger);
 
     tl.from(container.querySelector(".question-heading"), {
       y: 24,
@@ -366,5 +367,74 @@ export class Animations {
       );
 
     return tl;
+  }
+
+  static eventsSection(container: HTMLElement) {
+    const scrollTrigger = {
+      trigger: container,
+      start: "top 80%",
+      toggleActions: "play none none reset",
+    };
+    const tl = gsapTimeline(scrollTrigger);
+
+    tl.from(
+      container.querySelectorAll(".event-card"),
+      {
+        y: 36,
+        scale: 0.96,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.1,
+        ease: "back.out(1.4)",
+        clearProps: "transform,opacity",
+      },
+      "-=0.25"
+    );
+  }
+
+  static eventDetail(container: HTMLElement) {
+    const scrollTrigger = {
+      trigger: container,
+      start: "top 80%",
+      toggleActions: "play none none reset",
+    };
+    const tl = gsapTimeline(scrollTrigger);
+
+    tl.from(container.querySelectorAll(".detail-card"), {
+      y: 24,
+      opacity: 0,
+      duration: 0.45,
+      clearProps: "transform,opacity",
+    })
+      .from(
+        container.querySelectorAll(".detail-overlay-title"),
+        {
+          y: 18,
+          opacity: 0,
+          duration: 0.45,
+          clearProps: "transform,opacity",
+        },
+        "-=0.45"
+      )
+      .from(
+        container.querySelectorAll(".detail-overlay-meta"),
+        {
+          y: 12,
+          opacity: 0,
+          duration: 0.4,
+          clearProps: "transform,opacity",
+        },
+        "-=0.25"
+      )
+      .from(
+        container.querySelectorAll(".detail-description"),
+        {
+          y: 18,
+          opacity: 0,
+          duration: 0.45,
+          clearProps: "transform,opacity",
+        },
+        "-=0.2"
+      );
   }
 }
