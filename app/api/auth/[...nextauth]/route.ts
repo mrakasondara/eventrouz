@@ -36,7 +36,8 @@ export const authOptions: AuthOptions = {
               name: response.data.user.name,
               email: response.data.user.email,
               role: response.data.user.role,
-              image: response.data.user.image_profile || "/images/profile.webp",
+              image:
+                response.data.user.image_profile_url || "/images/profile.jpg",
             };
           }
 
