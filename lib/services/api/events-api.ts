@@ -106,6 +106,25 @@ export class EventsAPI {
     return await handlerAuthAPI({ url, method, token, isImageUpload: false });
   }
 
+  static async editProfileHeader({
+    formData,
+    token,
+  }: {
+    formData: any;
+    token: any;
+  }) {
+    const url = `${BASE_API}/profile/header`;
+    const method = "POST";
+
+    return await handlerAuthAPI({
+      url,
+      method,
+      token,
+      body: formData,
+      isImageUpload: true,
+    });
+  }
+
   static async editPersonalInformation({
     token,
     data,
