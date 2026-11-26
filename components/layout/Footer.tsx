@@ -63,7 +63,7 @@ export const Footer = () => {
       <div className="flex flex-col md:flex-row md:justify-between gap-10">
         <h1 className="text-xl font-bold font-sans">Eventrouz</h1>
         <div className="flex justify-center md:justify-start">
-          <ul className="flex md:text-sm gap-2">
+          <ul className="flex text-sm gap-2">
             {nav.map((item) => {
               const cleanHash = item.path.replace(/^\/?#/, "");
               return (
