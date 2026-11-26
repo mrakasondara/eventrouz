@@ -1,10 +1,10 @@
 "use client";
 import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { usePathname } from "next/navigation";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Animations } from "@/lib/animations";
 
 gsap.registerPlugin(useGSAP);
@@ -13,11 +13,20 @@ export const Footer = () => {
   const pathname = usePathname();
   const sectionRef = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
-    if (!sectionRef.current) return;
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return;
 
-    Animations.footerAnimation(sectionRef.current);
-  }, { scope: sectionRef });
+      Animations.footerAnimation(sectionRef.current);
+
+      const timer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 100);
+
+      return () => window.clearTimeout(timer);
+    },
+    { scope: sectionRef, dependencies: [pathname] }
+  );
 
   if (pathname === "/signin" || pathname === "/signup") {
     return null;

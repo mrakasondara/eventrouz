@@ -20,17 +20,25 @@ export class Animations {
     });
   }
 
-  static footerAnimation(container: HTMLElement) {
-    gsap.from(container, {
-      y: 40,
-      opacity: 0,
-      duration: 0.7,
+  static footerAnimation(
+    container: HTMLElement,
+  ) {
+    gsap.fromTo(
+    container,
+    { y: 32, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.65,
       ease: "power2.out",
+      clearProps: "transform,opacity",
       scrollTrigger: {
         trigger: container,
-        start: "top 85%",
+        start: "top bottom",
+        once: true,
       },
-    });
+    }
+  );
   }
 
   static heroLeftSection(container: HTMLElement) {
