@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
@@ -107,7 +107,9 @@ export const Header = () => {
 
           {session && <CartDialog />}
 
-          <SearchDialog />
+          <Suspense fallback={null}>
+            <SearchDialog />
+          </Suspense>
           <Button variant="brutalism" size="icon-sm" onClick={toggle}>
             {isOpen ? <XIcon /> : <Menu />}
           </Button>
