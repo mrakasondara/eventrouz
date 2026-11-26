@@ -19,7 +19,7 @@ export interface TicketData {
   quota?: number;
   is_package?: boolean | number;
   ticket_category_id?: number;
-  event_ticket_date?: string | null;
+  event_ticket_date?: string[] | string | null;
 }
 
 export const SelectTicketForm = ({ data }: { data: EventDetail }) => {
