@@ -54,6 +54,13 @@ _(Sesuaikan bagian ini dengan tech stack yang Anda gunakan)_
 └── README.md             # Dokumentasi proyek
 ```
 
+## ✨ Deployed Link
+
+- **Eventrouz App**- [Link](https://eventrouz.netlify.app)
+- **Backend Eventrouz App** - [Link](https://api-eventrouz.wasmer.app/api/v1/events)
+
+---
+
 ## 📄 Lisensi
 
 Proyek ini dilisensikan di bawah [MIT License](LICENSE).
